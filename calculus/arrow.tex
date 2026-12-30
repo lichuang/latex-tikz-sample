@@ -5,6 +5,7 @@
 \usepackage{tikz-cd}
 \usepackage{amsmath,amssymb}
 \usetikzlibrary{arrows,positioning} 
+\usetikzlibrary[automata]
 
 \tikzset{degil/.style={
             decoration={markings,
@@ -140,6 +141,40 @@ A \arrow[shift left=1.5ex]{r}{}  & B \arrow[degil]{l}{} \arrow[shift left=1.5ex]
    edge[pil, bend right=45] (market.west)
    edge[pil, bend right=45] (formidler.west)
    edge[pil,<->, bend left=45] node[auto] {Direct (a)} (t);
+\end{tikzpicture}
+\end{center}
+
+\ \\
+
+\begin{center}
+\begin{tikzpicture}
+[shorten >=2pt,node distance=4cm,initial text=]
+\tikzstyle{every state}=[draw=blue!50,very thick,fill=blue!20]
+\tikzstyle{accepting}=[accepting by arrow]
+\node[state] (start) {111};
+\node[state] (q_0) [right=of start] {$q_0$};
+\node[state] (q_1) [above right=of q_0] {$q_1$};
+\node[state] (q_2) [below right=of q_1] {$q_2$};
+\node[state] (q_3) [below right=of q_0] {$q_3$};
+\draw
+(start.10) edge[auto=right,->] (q_0.170)
+(q_0.205) edge[auto=left,->,degil](start.-18)
+
+(q_0.60) edge[auto=right,->] (q_1.200)
+(q_1.-105) edge[auto=right,->,degil] (q_0.10)
+
+(q_1.10) edge[auto=right,->](q_2.80)
+(q_2) edge[auto=right,->,degil](q_1)
+
+(q_0) edge[auto=left,->](q_3)
+(q_3.-190) edge[auto=left,->,degil](q_0.-80)
+
+(q_3) edge[auto=left,->,degil](q_2)
+(q_2.-90) edge[auto=left,->,degil](q_3.0)
+
+(q_1) edge[auto=left,->,degil](q_3)
+(q_3.60) edge[auto=left,->,degil](q_1.-60)
+;
 \end{tikzpicture}
 \end{center}
 \end{document}
